@@ -6,7 +6,7 @@ SDKD transfers class difficulty within each sample and relative recognition diff
 
 ## Training on CIFAR-100
 
-Set **_get_data_root()** in **dataset/cifar100.py** to your dataset directory. Provide a pretrained teacher checkpoint through **--path-t**, with its state dictionary stored under the **model** key. The following command trains a ResNet8×4 student with a ResNet32×4 teacher.
+Set `_get_data_root()` in `dataset/cifar100.py` to your dataset directory. Provide a pretrained teacher checkpoint through `--path-t`, with its state dictionary stored under the `model` key. The following command trains a ResNet8×4 student with a ResNet32×4 teacher:
 
 ```bash
 python train_student.py \
@@ -18,6 +18,16 @@ python train_student.py \
     --have_mlp 0 --gpu_id 0 --seed 0 --save_model \
     --experiments_dir sdkd --experiments_name resnet32x4_resnet8x4
 ```
+
+## Model Zoo & Training Logs
+
+### Object Detection (MS COCO 2017)
+
+Evaluated with Faster R-CNN + FPN in Detectron2 (Teacher: ResNet-101 `42.04 mAP`, Student baseline: ResNet-18 `33.26 mAP`).
+
+| Teacher | Student | Method | mAP | AP<sub>50</sub> | AP<sub>75</sub> | Weights & Log |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| ResNet-101 | ResNet-18 | ReviewKD + SDKD | 36.88 | 57.50 | 39.91 | [Download](https://github.com/TouchNow/SDKD/releases/download/weights-v1.0/ReviewSDKD-R18-R101.zip) |
 
 ## Acknowledgements
 
